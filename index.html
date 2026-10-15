@@ -26,7 +26,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *:not(.track),*::before,*::after{animation:none!important;transition:none!important}}
 body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.6}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -180,9 +180,12 @@ nav.main a:hover{color:var(--ink);background:var(--soft)}
 @media (max-width:520px){.stat b{font-size:20px}}
 /* marquee */
 .marquee{overflow:hidden;padding-block:8px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.marquee .track{display:flex;gap:28px;width:max-content;animation:mq 40s linear infinite;font-size:clamp(34px,5vw,64px);font-weight:700;letter-spacing:-.04em;white-space:nowrap}
+.marquee .track{display:flex;gap:28px;width:max-content;-webkit-animation:mq 40s linear infinite;animation:mq 40s linear infinite;will-change:transform;font-size:clamp(34px,5vw,64px);font-weight:700;letter-spacing:-.04em;white-space:nowrap}
 .marquee .track span:nth-child(even){color:#C5CBD6}
-@keyframes mq{to{transform:translateX(-50%)}}
+@-webkit-keyframes mq{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0)}}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (max-width:600px){.marquee .track{-webkit-animation-duration:25s;animation-duration:25s}}
+@media (prefers-reduced-motion: reduce){.marquee .track{-webkit-animation-duration:90s;animation-duration:90s}}
 /* expertise */
 .exp{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 @media (max-width:800px){.exp{grid-template-columns:1fr}}
